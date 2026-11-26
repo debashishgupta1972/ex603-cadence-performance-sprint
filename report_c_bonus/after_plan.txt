@@ -1,8 +1,8 @@
-Limit  (cost=0.59..3.72 rows=50 width=154) (actual time=0.050..0.089 rows=50 loops=1)
+Limit  (cost=0.59..3.71 rows=50 width=154) (actual time=0.038..0.082 rows=50 loops=1)
   Buffers: shared hit=44
-  ->  Nested Loop  (cost=0.59..1191.98 rows=19001 width=154) (actual time=0.049..0.085 rows=50 loops=1)
+  ->  Nested Loop  (cost=0.59..1312.95 rows=21002 width=154) (actual time=0.038..0.078 rows=50 loops=1)
         Buffers: shared hit=44
-        ->  Index Only Scan Backward using idx_plays_user_played_at on plays p  (cost=0.43..712.95 rows=19001 width=12) (actual time=0.027..0.033 rows=50 loops=1)
+        ->  Index Only Scan Backward using idx_plays_user_played_at on plays p  (cost=0.43..783.96 rows=21002 width=12) (actual time=0.023..0.029 rows=50 loops=1)
               Index Cond: (user_id = 1)
               Heap Fetches: 0
               Buffers: shared hit=4
@@ -14,7 +14,5 @@ Limit  (cost=0.59..3.72 rows=50 width=154) (actual time=0.050..0.089 rows=50 loo
               ->  Index Scan using songs_pkey on songs s  (cost=0.15..0.17 rows=1 width=150) (actual time=0.001..0.001 rows=1 loops=20)
                     Index Cond: (song_id = p.track_id)
                     Buffers: shared hit=40
-Planning:
-  Buffers: shared hit=221
-Planning Time: 0.479 ms
-Execution Time: 0.120 ms
+Planning Time: 0.147 ms
+Execution Time: 0.106 ms

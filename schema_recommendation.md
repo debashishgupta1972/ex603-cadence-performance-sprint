@@ -1,0 +1,3 @@
+# Adding region
+
+I would make a separate table for region codes, names, and links to larger regions, then give each listener a region ID. Every song play adds a new row, so storing the region once per listener keeps each new play smaller and avoids making the plays indexes larger with region data. The report would do extra work to find listeners in a region and match them to their plays, especially in a large region. Report A showed how an index on listener and date can find the relevant plays quickly, so I would reuse it and add an index on the listener’s region. This design counts a listener’s past plays under their current region.
